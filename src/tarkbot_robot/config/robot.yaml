@@ -14,7 +14,7 @@ tarkbot_robot_node:
     robot_type: r20_twd
 
     # Transform Configuration
-    pub_odom_tf: false
+    pub_odom_tf: true
     odom_frame: odom
     base_frame: base_footprint
     imu_frame: imu_link

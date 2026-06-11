@@ -24,6 +24,8 @@ setup(
             glob(os.path.join('config', '*.yaml'))),
         ('share/' + package_name + '/rviz',
             glob(os.path.join('rviz', '*.rviz'))),
+        ('share/' + package_name + '/udrf',
+            glob(os.path.join('udrf', '*.urdf'))),
     ],
     install_requires=['setuptools', 'pyserial'],
     zip_safe=True,

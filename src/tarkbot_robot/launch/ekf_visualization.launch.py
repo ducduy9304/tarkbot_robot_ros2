@@ -5,7 +5,6 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
-from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
@@ -14,20 +13,12 @@ def generate_launch_description():
     package_share = get_package_share_directory('tarkbot_robot')
     robot_config = os.path.join(package_share, 'config', 'robot.yaml')
     default_ekf_config = os.path.join(package_share, 'config', 'ekf.yaml')
-    rviz_config = os.path.join(package_share, 'rviz', 'ekf_path.rviz')
 
-    use_rviz = LaunchConfiguration('use_rviz')
     ekf_params_file = LaunchConfiguration('ekf_params_file')
 
     log_format = SetEnvironmentVariable(
         'RCUTILS_CONSOLE_OUTPUT_FORMAT',
         '[{severity}] [{name}]: {message}'
-    )
-
-    declare_use_rviz = DeclareLaunchArgument(
-        'use_rviz',
-        default_value='true',
-        description='Launch RViz2 with EKF path view'
     )
 
     declare_ekf_params_file = DeclareLaunchArgument(
@@ -75,22 +66,11 @@ def generate_launch_description():
         arguments=['0', '0', '0', '0', '0', '0', 'base_footprint', 'imu_link']
     )
 
-    rviz_node = Node(
-        package='rviz2',
-        executable='rviz2',
-        name='rviz2',
-        output='screen',
-        arguments=['-d', rviz_config],
-        condition=IfCondition(use_rviz)
-    )
-
     return LaunchDescription([
         log_format,
-        declare_use_rviz,
         declare_ekf_params_file,
         robot_node,
         imu_static_tf,
         ekf_node,
         path_node,
-        rviz_node,
     ])
