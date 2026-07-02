@@ -32,19 +32,20 @@ def generate_launch_description():
         'approx_sync': True,
         'sync_queue_size': 50,
         'topic_queue_size': 50,
-        
+
         # Optimize for 2D mapping using Lidar for occupancy grid
-        'Grid/RangeMax': '5.0',
+        'Grid/Sensor': '0',
+        'Grid/RangeMax': '12.0',
         'Grid/RayTracing': 'true',
         'RGBD/ProximityBySpace': 'true',
         'RGBD/OptimizeFromGraphEnd': 'false',
-        
+
         # Use ICP (Lidar) for registration refinement
         'Reg/Strategy': '1',
         'Reg/Force3DoF': 'true',
         'RGBD/NeighborLinkRefining': 'true',
         'Icp/VoxelSize': '0.05',
-        'Icp/MaxCorrespondenceDistance': '0.1',
+        'Icp/MaxCorrespondenceDistance': '0.3',
     }]
 
     # RTAB-Map node

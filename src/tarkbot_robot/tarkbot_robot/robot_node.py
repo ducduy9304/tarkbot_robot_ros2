@@ -342,13 +342,13 @@ class TarkbotRobotNode(Node):
                                    0.0, 0.0, 1e6, 0.0, 0.0, 0.0,
                                    0.0, 0.0, 0.0, 1e6, 0.0, 0.0,
                                    0.0, 0.0, 0.0, 0.0, 1e6, 0.0,
-                                   0.0, 0.0, 0.0, 0.0, 0.0, 1e3]
+                                   0.0, 0.0, 0.0, 0.0, 0.0, 0.1]  # Was 1e3! Trust wheel yaw
             msg.twist.covariance = [1e-3, 0.0, 0.0, 0.0, 0.0, 0.0,
                                     0.0, 1e-3, 0.0, 0.0, 0.0, 0.0,
                                     0.0, 0.0, 1e6, 0.0, 0.0, 0.0,
                                     0.0, 0.0, 0.0, 1e6, 0.0, 0.0,
                                     0.0, 0.0, 0.0, 0.0, 1e6, 0.0,
-                                    0.0, 0.0, 0.0, 0.0, 0.0, 1e3]
+                                    0.0, 0.0, 0.0, 0.0, 0.0, 0.1]  # Was 1e3! Now trusts wheel yaw
             # Trust the vy=0 constraint strongly to prevent lateral slip in EKF.
             msg.twist.covariance[7] = non_holonomic_vy_variance
 

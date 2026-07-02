@@ -129,9 +129,11 @@ class SerialProtocol:
         while self.running and self.is_connected:
             try:
                 if self.serial_port and self.serial_port.in_waiting > 0:
-                    byte_data = self.serial_port.read(1)
+                    num_bytes = self.serial_port.in_waiting
+                    byte_data = self.serial_port.read(num_bytes)
                     if byte_data:
-                        self._parse_frame(byte_data[0])
+                        for byte_val in byte_data:
+                            self._parse_frame(byte_val)
                 else:
                     time.sleep(0.001)  # Small sleep to prevent busy waiting
             except Exception as e:
