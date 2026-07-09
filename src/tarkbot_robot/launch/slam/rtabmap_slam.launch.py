@@ -39,13 +39,24 @@ def generate_launch_description():
         'Grid/RayTracing': 'true',
         'RGBD/ProximityBySpace': 'true',
         'RGBD/OptimizeFromGraphEnd': 'false',
+        
+        # # Disable Memory Management so the map never disappears when moving far away
+        # 'Rtabmap/TimeThr': '0',
+        # 'Rtabmap/MemoryThr': '0',
 
         # Use ICP (Lidar) for registration refinement
         'Reg/Strategy': '1',
         'Reg/Force3DoF': 'true',
         'RGBD/NeighborLinkRefining': 'true',
         'Icp/VoxelSize': '0.05',
-        'Icp/MaxCorrespondenceDistance': '0.3',
+        'Icp/MaxCorrespondenceDistance': '0.1',  # Reverted to 0.1 to prevent ICP ghosting/false matches
+        'Icp/PointToPlane': 'true',
+        'Icp/PointToPlaneNormalK': '20',
+        'RGBD/ProximityPathMaxNeighbors': '10',
+        
+        # Publish occupancy grid at 1 Hz (every 1s)
+        'Rtabmap/DetectionRate': '0.5',
+        'map_always_update': False,
     }]
 
     # RTAB-Map node

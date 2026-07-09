@@ -1,6 +1,6 @@
 ekf_filter_node:
   ros__parameters:
-    frequency: 50.0
+    frequency: 30.0
     sensor_timeout: 0.1
     two_d_mode: true
     publish_tf: true
@@ -29,11 +29,11 @@ ekf_filter_node:
     # Do NOT fuse IMU yaw orientation here because this platform has no magnetometer
     # correction in the published orientation, so yaw drifts during long rotations.
     imu0: imu
-    imu0_config: [false, false, false,
-                  false, false, false,
-                  false, false, false,
-                  false, false, true,   # <--- Set to false to disable IMU!
-                  false, false, false]
+    imu0_config: [false, false, false,    # X, Y, Z position
+                  false, false, false,    # Roll, Pitch, yaw
+                  false, false, false,    # X, Y, Z Linear Velocity
+                  false, false, true,     # Roll, Pitch, Yaw angular
+                  false, false, false]    # X, Y, Z Linear
     imu0_differential: false
     imu0_relative: false
     imu0_queue_size: 30

@@ -42,6 +42,7 @@ setup(
         'console_scripts': [
             f'robot_node = {package_name}.robot_node:main',
             f'path_publisher = {package_name}.path_publisher:main',
+            f'monitor_ekf = {package_name}.monitor_ekf:main',
         ],
     },
 )

@@ -90,6 +90,11 @@ class TarkbotRobotNode(Node):
         self.last_battery_data = None
         self.last_timestamp = 0.0
 
+        # IMU calibration
+        self.is_calibrating = True
+        self.calibration_samples = []
+        self.gyro_z_bias = 0.0
+
         # Odometry integration
         self.odom_x = 0.0
         self.odom_y = 0.0
@@ -173,6 +178,17 @@ class TarkbotRobotNode(Node):
             self.last_battery_data = sensor_data.battery
             self.last_timestamp = current_time
 
+            # Gyro Z Calibration phase (collect first 100 samples)
+            if self.is_calibrating:
+                self.calibration_samples.append(sensor_data.imu.gyro_z)
+                if len(self.calibration_samples) >= 100:  # 2 seconds at 50Hz
+                    self.gyro_z_bias = sum(self.calibration_samples) / 100.0
+                    self.is_calibrating = False
+                    self.get_logger().info(f"IMU Calibration Complete! Gyro Z Bias: {self.gyro_z_bias:+.5f} rad/s")
+            else:
+                # Apply bias calibration
+                sensor_data.imu.gyro_z -= self.gyro_z_bias
+
             if self.debug_hex:
                 self._log_oled_equivalent(payload, sensor_data)
 
@@ -213,8 +229,14 @@ class TarkbotRobotNode(Node):
         vol_v = bat_raw_x100 / 100.0
         gyro_z_rad_s = gyro_z_raw * self.data_converter.GYRO_RATIO
 
+        if not self.is_calibrating:
+            gyro_z_rad_s -= self.gyro_z_bias
+            cal_status = "(CAL)"
+        else:
+            cal_status = "(RAW)"
+
         self.get_logger().info(
-            f"DECODE -> Vol:{vol_v:6.2f}V  Gyz:{gyro_z_rad_s:+.5f}rad/s "
+            f"DECODE -> Vol:{vol_v:6.2f}V  Gyz:{gyro_z_rad_s:+.5f}rad/s {cal_status} "
             f"|  vel(vx,vy,w)=({sensor_data.velocity.linear_x:+.3f}, "
             f"{sensor_data.velocity.linear_y:+.3f}, {sensor_data.velocity.angular_z:+.3f})"
         )
@@ -448,6 +470,11 @@ class TarkbotRobotNode(Node):
         vx = msg.linear.x
         vy = msg.linear.y
         vw = msg.angular.z
+
+        # Apply deadzone to ignore tiny joystick drift inputs
+        if abs(vx) < 0.05: vx = 0.0
+        if abs(vy) < 0.05: vy = 0.0
+        if abs(vw) < 0.05: vw = 0.0
 
         # Send to robot
         if not self.serial_proto.send_velocity_command(vx, vy, vw):

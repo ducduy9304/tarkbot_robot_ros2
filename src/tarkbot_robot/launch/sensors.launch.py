@@ -65,9 +65,9 @@ def generate_launch_description():
             'align_depth.enable': 'true',
             'enable_sync': 'true',
             
-            'rgb_camera.color_profile': '640x480x6',
+            'rgb_camera.color_profile': '640x480x15',
             'rgb_camera.color_format': 'BGR8',
-            'depth_module.depth_profile': '640x480x6',
+            'depth_module.depth_profile': '640x480x15',
         }.items()
     )
 
