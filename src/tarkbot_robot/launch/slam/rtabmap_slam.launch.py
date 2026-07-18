@@ -51,7 +51,7 @@ def generate_launch_description():
         'Icp/VoxelSize': '0.05',
         'Icp/MaxCorrespondenceDistance': '0.1',  # Reverted to 0.1 to prevent ICP ghosting/false matches
         'Icp/PointToPlane': 'true',
-        'Icp/PointToPlaneNormalK': '20',
+        'Icp/PointToPlaneK': '20',
         'RGBD/ProximityPathMaxNeighbors': '10',
         
         # Publish occupancy grid at 1 Hz (every 1s)

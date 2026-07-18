@@ -47,6 +47,16 @@ def generate_launch_description():
         }]
     )
 
+    # Connect RealSense root frame (camera_link) to the robot.
+    # base_frame_id defaults to "link" -> frame name is camera_link (camera_name + "_" + base_frame_id).
+    camera_link_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='camera_link_tf',
+        output='screen',
+        arguments=['0.10', '0.0', '0.17', '0', '0', '0', 'base_link', 'camera_link'],
+    )
+
     # RealSense Camera Launch Inclusion
     realsense_launch_dir = os.path.join(
         get_package_share_directory('realsense2_camera'), 'launch')
@@ -62,9 +72,10 @@ def generate_launch_description():
             # Depth
             'enable_depth': 'true',
             'pointcloud.enable': 'true',
+            'pointcloud.ordered_pc': 'true',
             'align_depth.enable': 'true',
             'enable_sync': 'true',
-            
+
             'rgb_camera.color_profile': '640x480x15',
             'rgb_camera.color_format': 'BGR8',
             'depth_module.depth_profile': '640x480x15',
@@ -75,5 +86,6 @@ def generate_launch_description():
         robot_state_publisher_node,
         joint_state_publisher_node,
         rplidar_node,
+        camera_link_tf,
         realsense_node,
     ])
