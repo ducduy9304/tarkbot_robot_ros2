@@ -35,27 +35,36 @@ def generate_launch_description():
 
         # Optimize for 2D mapping using Lidar for occupancy grid
         'Grid/Sensor': '0',
-        'Grid/RangeMax': '12.0',
+        'Grid/RangeMax': '10.0',          # limit noisy far returns (room ~9.5 m) -> less ghosting
+        'Grid/RangeMin': '0.15',          # drop very-close returns off the robot body
         'Grid/RayTracing': 'true',
         'RGBD/ProximityBySpace': 'true',
         'RGBD/OptimizeFromGraphEnd': 'false',
-        
-        # # Disable Memory Management so the map never disappears when moving far away
-        # 'Rtabmap/TimeThr': '0',
-        # 'Rtabmap/MemoryThr': '0',
+
+        # More frequent graph nodes -> smaller motion between scans -> less drift/ghosting
+        'Rtabmap/DetectionRate': '1.0',   # was 0.5
+        'RGBD/LinearUpdate': '0.05',
+        'RGBD/AngularUpdate': '0.05',
+
+        # Reject wrong loop closures that WARP the graph (a major ghosting source)
+        'RGBD/OptimizeMaxError': '3.0',
 
         # Use ICP (Lidar) for registration refinement
         'Reg/Strategy': '1',
         'Reg/Force3DoF': 'true',
         'RGBD/NeighborLinkRefining': 'true',
         'Icp/VoxelSize': '0.05',
-        'Icp/MaxCorrespondenceDistance': '0.1',  # Reverted to 0.1 to prevent ICP ghosting/false matches
+        # Loops were REJECTED with corrRatio ~0.066 < 0.1 ("Cannot compute transform"):
+        # the odom guess at loop time drifts > old 0.1 m window, so ICP found too few
+        # correspondences. Widen the search so loop closures can actually be accepted.
+        'Icp/MaxCorrespondenceDistance': '0.3',  # was 0.1 -> allow matching despite drift
         'Icp/PointToPlane': 'true',
         'Icp/PointToPlaneK': '20',
+        'Icp/Iterations': '30',           # more iterations -> converge over the wider window
+        'Icp/Epsilon': '0.001',
+        'Icp/CorrespondenceRatio': '0.1', # accept loops with >=10% overlap (was too strict at 0.3)
         'RGBD/ProximityPathMaxNeighbors': '10',
-        
-        # Publish occupancy grid at 1 Hz (every 1s)
-        'Rtabmap/DetectionRate': '0.5',
+
         'map_always_update': False,
     }]
 
