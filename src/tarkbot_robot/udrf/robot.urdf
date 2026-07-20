@@ -70,7 +70,7 @@
         <visual>
             <origin xyz="0.0 0.0 0.0525" rpy="0.0 0.0 0.0"/>
             <geometry>
-                <box size="0.01 0.15 0.105"/>
+                <box size="0.01 0.16 0.135"/>
             </geometry>
             <material name="black">
                 <color rgba="0.0 0.0 0.0 1.0"/>
@@ -125,8 +125,26 @@
         <axis xyz="0.0 0.0 1.0"/>
     </joint>
 
-    <!-- Camera TF: base_link -> camera_link via static_transform_publisher in sensors.launch.py.
-         RealSense publishes camera_link -> optical frames. -->
+    <!-- RealSense D435: base_link -> camera_link.
+         Optical frames (color/depth/...) are published by the RealSense driver. -->
+    <link name="camera_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <geometry>
+                <!-- Approx D435 body: 90 x 25 x 25 mm -->
+                <box size="0.025 0.09 0.025"/>
+            </geometry>
+            <material name="realsense_grey">
+                <color rgba="0.2 0.2 0.2 1.0"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="camera_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="camera_link"/>
+        <origin xyz="0.10 0.0 0.17655" rpy="0 0 0"/>
+    </joint>
 
     <!-- Add a caster wheel-->
     <link name="caster_wheel">

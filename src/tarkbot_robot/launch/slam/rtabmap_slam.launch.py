@@ -42,7 +42,7 @@ def generate_launch_description():
         'RGBD/OptimizeFromGraphEnd': 'false',
 
         # More frequent graph nodes -> smaller motion between scans -> less drift/ghosting
-        'Rtabmap/DetectionRate': '1.0',   # was 0.5
+        'Rtabmap/DetectionRate': '2.0',   # was 0.5
         'RGBD/LinearUpdate': '0.05',
         'RGBD/AngularUpdate': '0.05',
 
